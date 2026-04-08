@@ -1,0 +1,471 @@
+# ============================================================================
+# MagicMusic Skills 配置文件
+# ============================================================================
+# 本文件定义所有可用的 Skill（技能），包括功能描述、输入输出格式、
+# 依赖包和分配给哪些 Agent。
+#
+# Skill 注册表：统一管理所有技能的元信息和分配关系。
+# 在后台管理界面中，用户可以修改、添加、删除、启用/关闭 Skill，
+# 以及重新分配 Skill 到不同的 Agent。
+
+# --------------------------------------------------------------------------
+# Skill 列表
+# --------------------------------------------------------------------------
+skills:
+
+  # ========================================================================
+  # search_web - 全网搜索技能
+  # ========================================================================
+  - name: "search_web"
+    description: "全网搜索，通过 SearXNG 聚合多来源搜索结果，用于获取参考歌曲信息、音乐风格资料等"
+    module_path: "skills.search_web"
+    enabled: true
+    is_default: true
+
+    # 输入参数定义
+    input_schema:
+      type: "object"
+      properties:
+        query:
+          type: "string"
+          description: "搜索关键词"
+        language:
+          type: "string"
+          description: "搜索语言（默认 zh 中文）"
+          default: "zh"
+        result_count:
+          type: "integer"
+          description: "返回结果数量（默认 10）"
+          default: 10
+        time_range:
+          type: "string"
+          description: "时间范围过滤（可选值：day/week/month/year）"
+          default: ""
+      required:
+        - "query"
+
+    # 输出格式定义
+    output_schema:
+      type: "array"
+      items:
+        type: "object"
+        properties:
+          title:
+            type: "string"
+            description: "搜索结果标题"
+          url:
+            type: "string"
+            description: "搜索结果链接"
+          snippet:
+            type: "string"
+            description: "内容摘要"
+          source:
+            type: "string"
+            description: "来源网站"
+
+    # 依赖包
+    dependencies:
+      - "requests"
+
+    # 分配给以下 Agent
+    assigned_agents:
+      - "Magic"
+
+  # ========================================================================
+  # read_url - 网页正文提取技能
+  # ========================================================================
+  - name: "read_url"
+    description: "提取网页正文内容，用于读取参考歌曲歌词、乐评、编曲分析文章等"
+    module_path: "skills.read_url"
+    enabled: true
+    is_default: true
+
+    input_schema:
+      type: "object"
+      properties:
+        url:
+          type: "string"
+          description: "目标网页 URL"
+      required:
+        - "url"
+
+    output_schema:
+      type: "object"
+      properties:
+        title:
+          type: "string"
+          description: "网页标题"
+        text:
+          type: "string"
+          description: "正文内容"
+        author:
+          type: "string"
+          description: "作者（如可提取）"
+        date:
+          type: "string"
+          description: "发布日期（如可提取）"
+
+    dependencies:
+      - "trafilatura"
+      - "requests"
+      - "beautifulsoup4"
+
+    assigned_agents:
+      - "Cat"
+
+  # ========================================================================
+  # compare_sources - 多来源内容对比技能
+  # ========================================================================
+  - name: "compare_sources"
+    description: "对多个来源的内容进行去重、对比，提炼共性主题与差异点，用于综合分析参考资料"
+    module_path: "skills.compare_sources"
+    enabled: true
+    is_default: true
+
+    input_schema:
+      type: "array"
+      items:
+        type: "object"
+        properties:
+          source_name:
+            type: "string"
+            description: "来源名称标识"
+          text:
+            type: "string"
+            description: "来源文本内容"
+        required:
+          - "source_name"
+          - "text"
+
+    output_schema:
+      type: "object"
+      properties:
+        common_themes:
+          type: "array"
+          description: "共性主题列表"
+          items:
+            type: "string"
+        unique_points:
+          type: "array"
+          description: "各来源独特观点"
+          items:
+            type: "object"
+        high_freq_words:
+          type: "array"
+          description: "高频关键词"
+          items:
+            type: "string"
+        summary:
+          type: "string"
+          description: "综合摘要"
+
+    dependencies:
+      - "pandas"
+
+    assigned_agents:
+      - "Magic"
+      - "Cat"
+
+  # ========================================================================
+  # extract_keywords - 关键词提取技能
+  # ========================================================================
+  - name: "extract_keywords"
+    description: "从文本中提取主题词、情绪词、意象词和动作词，用于歌词创作的关键词分析"
+    module_path: "skills.extract_keywords"
+    enabled: true
+    is_default: true
+
+    input_schema:
+      type: "object"
+      properties:
+        text:
+          type: "string"
+          description: "待分析的文本内容"
+        keyword_count:
+          type: "integer"
+          description: "每类关键词的提取数量（默认 10）"
+          default: 10
+        categories:
+          type: "array"
+          description: "需要提取的关键词类别"
+          items:
+            type: "string"
+            enum:
+              - "theme"     # 主题词
+              - "mood"      # 情绪词
+              - "image"     # 意象词
+              - "action"    # 动作词
+          default:
+            - "theme"
+            - "mood"
+            - "image"
+            - "action"
+      required:
+        - "text"
+
+    output_schema:
+      type: "object"
+      properties:
+        theme_words:
+          type: "array"
+          description: "主题关键词列表"
+          items:
+            type: "string"
+        mood_words:
+          type: "array"
+          description: "情绪关键词列表"
+          items:
+            type: "string"
+        image_words:
+          type: "array"
+          description: "意象关键词列表"
+          items:
+            type: "string"
+        action_words:
+          type: "array"
+          description: "动作关键词列表"
+          items:
+            type: "string"
+
+    dependencies:
+      - "jieba"
+
+    assigned_agents:
+      - "Word"
+
+  # ========================================================================
+  # read_pdf - PDF 文档阅读技能
+  # ========================================================================
+  - name: "read_pdf"
+    description: "读取 PDF 文件的文本内容，用于阅读乐谱资料、音乐理论文档等参考材料"
+    module_path: "skills.read_pdf"
+    enabled: true
+    is_default: true
+
+    input_schema:
+      type: "object"
+      properties:
+        file_path:
+          type: "string"
+          description: "PDF 文件路径"
+        page_range:
+          type: "string"
+          description: "页码范围（如 '1-5' 或 '3,7,10-12'，留空读取全部）"
+          default: ""
+      required:
+        - "file_path"
+
+    output_schema:
+      type: "object"
+      properties:
+        pages:
+          type: "array"
+          description: "各页内容"
+          items:
+            type: "object"
+            properties:
+              page_num:
+                type: "integer"
+                description: "页码"
+              text:
+                type: "string"
+                description: "页面文本内容"
+        metadata:
+          type: "object"
+          description: "PDF 元数据（标题、作者等）"
+
+    dependencies:
+      - "fitz"
+
+    assigned_agents:
+      - "Kiki"
+
+  # ========================================================================
+  # read_docx - Word 文档阅读技能
+  # ========================================================================
+  - name: "read_docx"
+    description: "读取 Word 文档内容，用于阅读用户提供的参考文档、歌词手稿等"
+    module_path: "skills.read_docx"
+    enabled: true
+    is_default: true
+
+    input_schema:
+      type: "object"
+      properties:
+        file_path:
+          type: "string"
+          description: "Word 文档文件路径"
+      required:
+        - "file_path"
+
+    output_schema:
+      type: "object"
+      properties:
+        paragraphs:
+          type: "array"
+          description: "段落文本列表"
+          items:
+            type: "string"
+        headings:
+          type: "array"
+          description: "标题列表"
+          items:
+            type: "string"
+        metadata:
+          type: "object"
+          description: "文档元数据"
+
+    dependencies:
+      - "docx"
+
+    # 通用技能，可分配给任意 Agent
+    assigned_agents:
+      - "Magic"
+      - "Word"
+      - "Kiki"
+      - "Cat"
+
+  # ========================================================================
+  # build_lyric_prompt - 作词提纲生成技能
+  # ========================================================================
+  - name: "build_lyric_prompt"
+    description: "根据关键词和项目信息生成作词任务提纲，为 AI 歌词创作提供结构化的创作指导"
+    module_path: "skills.build_lyric_prompt"
+    enabled: true
+    is_default: true
+
+    input_schema:
+      type: "object"
+      properties:
+        theme:
+          type: "string"
+          description: "歌曲主题"
+        keywords:
+          type: "array"
+          description: "核心关键词列表"
+          items:
+            type: "string"
+        mood:
+          type: "string"
+          description: "情感氛围"
+        style:
+          type: "string"
+          description: "歌词风格"
+        constraints:
+          type: "object"
+          description: "创作约束条件（如字数限制、禁用词、押韵要求等）"
+      required:
+        - "theme"
+        - "keywords"
+
+    output_schema:
+      type: "object"
+      properties:
+        lyric_brief:
+          type: "object"
+          properties:
+            theme:
+              type: "string"
+              description: "歌词主题定位"
+            emotion_arc:
+              type: "string"
+              description: "情绪发展弧线"
+            hook_suggestions:
+              type: "array"
+              description: "hook 句候选建议"
+              items:
+                type: "string"
+            forbidden_words:
+              type: "array"
+              description: "避免使用的词汇"
+              items:
+                type: "string"
+            rhyme_suggestion:
+              type: "string"
+              description: "押韵方案建议"
+            structure:
+              type: "string"
+              description: "歌词结构建议"
+
+    dependencies: []    # 纯 Python 模板引擎，无额外依赖
+
+    assigned_agents:
+      - "Word"
+
+  # ========================================================================
+  # build_melody_prompt - 旋律/简谱提纲生成技能
+  # ========================================================================
+  - name: "build_melody_prompt"
+    description: "根据歌词和音乐参数生成旋律/简谱任务提纲，为 AI 旋律创作提供专业的音乐理论指导"
+    module_path: "skills.build_melody_prompt"
+    enabled: true
+    is_default: true
+
+    input_schema:
+      type: "object"
+      properties:
+        lyrics:
+          type: "string"
+          description: "已确认的歌词内容"
+        style:
+          type: "string"
+          description: "音乐风格"
+        bpm:
+          type: "integer"
+          description: "速度（BPM）"
+        key:
+          type: "string"
+          description: "调性（如 C大调、A小调）"
+        structure:
+          type: "string"
+          description: "歌曲结构"
+      required:
+        - "lyrics"
+
+    output_schema:
+      type: "object"
+      properties:
+        melody_brief:
+          type: "object"
+          properties:
+            key:
+              type: "string"
+              description: "调性"
+            bpm:
+              type: "integer"
+              description: "速度"
+            time_sig:
+              type: "string"
+              description: "拍号"
+            structure:
+              type: "string"
+              description: "曲式结构"
+            melody_contour:
+              type: "string"
+              description: "旋律走向描述"
+            chord_suggestions:
+              type: "array"
+              description: "和弦进行建议"
+              items:
+                type: "string"
+            notation_draft:
+              type: "string"
+              description: "简谱初稿"
+
+    dependencies:
+      - "music21"
+
+    assigned_agents:
+      - "Kiki"
+      - "Cat"
+
+# --------------------------------------------------------------------------
+# Agent-Skill 默认分配关系汇总
+# --------------------------------------------------------------------------
+# 以下为系统启动时的默认分配，用户可在后台管理界面中修改：
+#
+# Magic（音乐总监）: search_web, compare_sources
+# Word（作词人）:    extract_keywords, build_lyric_prompt
+# Kiki（做谱人）:    build_melody_prompt, read_pdf
+# Cat（编曲人）:     compare_sources, read_url, build_melody_prompt
+# 通用（所有Agent）: read_docx

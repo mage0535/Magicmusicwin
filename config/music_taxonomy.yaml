@@ -1,0 +1,572 @@
+# ============================================================================
+# MagicMusic 音乐分类体系配置文件
+# ============================================================================
+# 本文件定义完整的音乐参数分类体系，供 Agent 和 UI 界面使用。
+# 包含：音乐风格、情感氛围、演出形式、歌曲结构、速度节奏、调式音阶、歌词主题。
+#
+# 命名规则：
+# - 每个分类采用 "父类 -> 子类" 的层级结构
+# - 中英文并列标注，方便国际化扩展
+# - 各分类相互独立，可自由组合
+
+# ============================================================================
+# 音乐风格（Genre）
+# ============================================================================
+genres:
+
+  # ---------- 流行 ----------
+  - name: "流行"
+    name_en: "Pop"
+    sub_genres:
+      - name: "华语流行"
+        name_en: "Chinese Pop"
+      - name: "欧美流行"
+        name_en: "Western Pop"
+      - name: "日韩流行"
+        name_en: "J-Pop/K-Pop"
+      - name: "电子流行"
+        name_en: "Electro Pop"
+      - name: "独立流行"
+        name_en: "Indie Pop"
+      - name: "梦幻流行"
+        name_en: "Dream Pop"
+      - name: "Synth Pop"
+        name_en: "Synth Pop"
+
+  # ---------- 摇滚 ----------
+  - name: "摇滚"
+    name_en: "Rock"
+    sub_genres:
+      - name: "经典摇滚"
+        name_en: "Classic Rock"
+      - name: "朋克摇滚"
+        name_en: "Punk Rock"
+      - name: "另类摇滚"
+        name_en: "Alternative Rock"
+      - name: "重金属"
+        name_en: "Heavy Metal"
+      - name: "后摇"
+        name_en: "Post-Rock"
+      - name: "英伦摇滚"
+        name_en: "Britpop"
+      - name: "民谣摇滚"
+        name_en: "Folk Rock"
+      - name: "硬摇滚"
+        name_en: "Hard Rock"
+      - name: "车库摇滚"
+        name_en: "Garage Rock"
+
+  # ---------- 民谣 ----------
+  - name: "民谣"
+    name_en: "Folk"
+    sub_genres:
+      - name: "中国民谣"
+        name_en: "Chinese Folk"
+      - name: "美式民谣"
+        name_en: "American Folk"
+      - name: "英式民谣"
+        name_en: "British Folk"
+      - name: "新民谣"
+        name_en: "Neo-Folk"
+      - name: "城市民谣"
+        name_en: "Urban Folk"
+
+  # ---------- 电子 ----------
+  - name: "电子"
+    name_en: "Electronic"
+    sub_genres:
+      - name: "EDM"
+        name_en: "EDM"
+      - name: "House"
+        name_en: "House"
+      - name: "Techno"
+        name_en: "Techno"
+      - name: "Trance"
+        name_en: "Trance"
+      - name: "Ambient"
+        name_en: "Ambient"
+      - name: "Chillout"
+        name_en: "Chillout"
+      - name: "Lo-fi"
+        name_en: "Lo-fi"
+      - name: "Dubstep"
+        name_en: "Dubstep"
+      - name: "Drum&Bass"
+        name_en: "Drum and Bass"
+      - name: "Future Bass"
+        name_en: "Future Bass"
+
+  # ---------- 嘻哈 ----------
+  - name: "嘻哈"
+    name_en: "Hip-Hop/Rap"
+    sub_genres:
+      - name: "Old School"
+        name_en: "Old School"
+      - name: "Trap"
+        name_en: "Trap"
+      - name: "Boom Bap"
+        name_en: "Boom Bap"
+      - name: "中文说唱"
+        name_en: "Chinese Rap"
+      - name: "Emo Rap"
+        name_en: "Emo Rap"
+      - name: "Drill"
+        name_en: "Drill"
+
+  # ---------- R&B/Soul ----------
+  - name: "R&B/Soul"
+    name_en: "R&B/Soul"
+    sub_genres:
+      - name: "当代R&B"
+        name_en: "Contemporary R&B"
+      - name: "Neo Soul"
+        name_en: "Neo Soul"
+      - name: "Funk"
+        name_en: "Funk"
+      - name: "蓝调"
+        name_en: "Blues"
+
+  # ---------- 爵士 ----------
+  - name: "爵士"
+    name_en: "Jazz"
+    sub_genres:
+      - name: "Smooth Jazz"
+        name_en: "Smooth Jazz"
+      - name: "Bossa Nova"
+        name_en: "Bossa Nova"
+      - name: "Swing"
+        name_en: "Swing"
+      - name: "融合爵士"
+        name_en: "Fusion Jazz"
+
+  # ---------- 古典 ----------
+  - name: "古典"
+    name_en: "Classical"
+    sub_genres:
+      - name: "交响乐"
+        name_en: "Symphony"
+      - name: "室内乐"
+        name_en: "Chamber Music"
+      - name: "钢琴曲"
+        name_en: "Piano Solo"
+      - name: "新古典"
+        name_en: "Neoclassical"
+      - name: "电影配乐风格"
+        name_en: "Film Score Style"
+
+  # ---------- 中国风 ----------
+  - name: "中国风"
+    name_en: "Chinese Style"
+    sub_genres:
+      - name: "古风"
+        name_en: "Ancient Style"
+      - name: "戏腔"
+        name_en: "Chinese Opera Vocal"
+      - name: "国潮电子"
+        name_en: "Chinese Trendy Electronic"
+      - name: "中国传统器乐"
+        name_en: "Chinese Traditional Instrumental"
+
+  # ---------- 世界音乐 ----------
+  - name: "世界音乐"
+    name_en: "World Music"
+    sub_genres:
+      - name: "拉丁"
+        name_en: "Latin"
+      - name: "雷鬼"
+        name_en: "Reggae"
+      - name: "非洲节奏"
+        name_en: "Afrobeat"
+      - name: "凯尔特"
+        name_en: "Celtic"
+      - name: "中东"
+        name_en: "Middle Eastern"
+
+  # ---------- 其他 ----------
+  - name: "其他"
+    name_en: "Other"
+    sub_genres:
+      - name: "ACG动漫"
+        name_en: "ACG/Anime"
+      - name: "游戏音乐"
+        name_en: "Game Music"
+      - name: "宗教灵性"
+        name_en: "Religious/Spiritual"
+      - name: "冥想音乐"
+        name_en: "Meditation"
+      - name: "实验音乐"
+        name_en: "Experimental"
+
+# ============================================================================
+# 情感氛围（Mood/Emotion）
+# ============================================================================
+moods:
+
+  # ---------- 正面情感 ----------
+  - category: "正面情感"
+    category_en: "Positive"
+    items:
+      - name: "欢快"
+        name_en: "Joyful"
+      - name: "温暖"
+        name_en: "Warm"
+      - name: "甜蜜"
+        name_en: "Sweet"
+      - name: "励志"
+        name_en: "Inspirational"
+      - name: "激昂"
+        name_en: "Passionate"
+      - name: "自由"
+        name_en: "Free"
+      - name: "浪漫"
+        name_en: "Romantic"
+      - name: "感恩"
+        name_en: "Grateful"
+      - name: "治愈"
+        name_en: "Healing"
+      - name: "幽默"
+        name_en: "Humorous"
+      - name: "俏皮"
+        name_en: "Playful"
+      - name: "阳光"
+        name_en: "Sunny"
+
+  # ---------- 负面情感 ----------
+  - category: "负面情感"
+    category_en: "Negative"
+    items:
+      - name: "忧伤"
+        name_en: "Melancholy"
+      - name: "孤独"
+        name_en: "Lonely"
+      - name: "思念"
+        name_en: "Longing"
+      - name: "愤怒"
+        name_en: "Angry"
+      - name: "叛逆"
+        name_en: "Rebellious"
+      - name: "痛苦"
+        name_en: "Painful"
+      - name: "迷茫"
+        name_en: "Confused"
+      - name: "焦虑"
+        name_en: "Anxious"
+      - name: "遗憾"
+        name_en: "Regretful"
+      - name: "离别"
+        name_en: "Farewell"
+      - name: "心碎"
+        name_en: "Heartbroken"
+
+  # ---------- 中性/复合情感 ----------
+  - category: "中性/复合情感"
+    category_en: "Neutral/Complex"
+    items:
+      - name: "平静"
+        name_en: "Calm"
+      - name: "空灵"
+        name_en: "Ethereal"
+      - name: "史诗"
+        name_en: "Epic"
+      - name: "神秘"
+        name_en: "Mysterious"
+      - name: "梦幻"
+        name_en: "Dreamy"
+      - name: "复古怀旧"
+        name_en: "Nostalgic"
+      - name: "释然"
+        name_en: "Relieved"
+      - name: "成长"
+        name_en: "Growing"
+      - name: "觉醒"
+        name_en: "Awakening"
+      - name: "沉思"
+        name_en: "Contemplative"
+
+# ============================================================================
+# 演出形式（Performance Style）
+# ============================================================================
+performance_styles:
+
+  # ---------- 个人弹唱 ----------
+  - category: "个人弹唱"
+    category_en: "Solo Acoustic"
+    items:
+      - name: "吉他弹唱"
+        name_en: "Guitar & Vocal"
+      - name: "钢琴弹唱"
+        name_en: "Piano & Vocal"
+      - name: "尤克里里弹唱"
+        name_en: "Ukulele & Vocal"
+      - name: "清唱"
+        name_en: "A Cappella"
+
+  # ---------- 乐队演出 ----------
+  - category: "乐队演出"
+    category_en: "Band Performance"
+    items:
+      - name: "标准四件套"
+        name_en: "Standard 4-Piece"
+        description: "吉他 + 贝斯 + 鼓 + 键盘/主唱"
+      - name: "小型三件套"
+        name_en: "Power Trio"
+        description: "吉他 + 贝斯 + 鼓"
+      - name: "大型乐队"
+        name_en: "Large Ensemble"
+        description: "多乐器大编制"
+
+  # ---------- 电子制作 ----------
+  - category: "电子制作"
+    category_en: "Electronic Production"
+    items:
+      - name: "纯电子编曲"
+        name_en: "Full Electronic"
+      - name: "电子+真实乐器混合"
+        name_en: "Hybrid Electronic"
+      - name: "Beat制作"
+        name_en: "Beat Making"
+      - name: "采样拼贴"
+        name_en: "Sample Collage"
+
+  # ---------- 录音室精编 ----------
+  - category: "录音室精编"
+    category_en: "Studio Arrangement"
+    items:
+      - name: "弦乐编排"
+        name_en: "String Arrangement"
+      - name: "管乐编排"
+        name_en: "Brass/Wind Arrangement"
+      - name: "合唱团编排"
+        name_en: "Choir Arrangement"
+      - name: "全编制管弦乐"
+        name_en: "Full Orchestra"
+
+# ============================================================================
+# 歌曲结构（Song Structure）
+# ============================================================================
+song_structures:
+
+  - name: "标准结构"
+    name_en: "Standard"
+    pattern: "Intro - Verse - Chorus - Verse - Chorus - Bridge - Chorus - Outro"
+    description: "最常见的流行歌曲结构，适合大多数抒情和流行歌曲"
+
+  - name: "简洁结构"
+    name_en: "Simple"
+    pattern: "Verse - Chorus - Verse - Chorus"
+    description: "简洁紧凑，适合短歌和节奏明快的歌曲"
+
+  - name: "叙事结构"
+    name_en: "Narrative"
+    pattern: "Verse1 - Verse2 - Verse3"
+    description: "无副歌的叙事体结构，适合民谣和说唱"
+
+  - name: "自由结构"
+    name_en: "Free Form"
+    pattern: "段落自由组合"
+    description: "不拘泥于固定结构，适合实验性和艺术性强的作品"
+
+# ---------- 歌曲时长分类 ----------
+song_durations:
+  - name: "短歌"
+    name_en: "Short"
+    range: "2-3分钟"
+    range_seconds: [120, 180]
+
+  - name: "标准"
+    name_en: "Standard"
+    range: "3-5分钟"
+    range_seconds: [180, 300]
+
+  - name: "长曲"
+    name_en: "Long"
+    range: "5分钟以上"
+    range_seconds: [300, 9999]
+
+# ============================================================================
+# 速度节奏（Tempo/BPM）
+# ============================================================================
+tempos:
+
+  - name: "慢速"
+    name_en: "Slow"
+    bpm_range: [60, 80]
+    description: "抒情ballad、慢板、冥想风格"
+
+  - name: "中慢"
+    name_en: "Moderately Slow"
+    bpm_range: [80, 100]
+    description: "抒情流行、民谣、R&B"
+
+  - name: "中速"
+    name_en: "Moderate"
+    bpm_range: [100, 120]
+    description: "标准流行、轻摇滚、独立音乐"
+
+  - name: "中快"
+    name_en: "Moderately Fast"
+    bpm_range: [120, 140]
+    description: "流行舞曲、摇滚、电子"
+
+  - name: "快速"
+    name_en: "Fast"
+    bpm_range: [140, 170]
+    description: "朋克、快节奏电子、嘻哈"
+
+  - name: "极快"
+    name_en: "Very Fast"
+    bpm_range: [170, 300]
+    description: "Drum&Bass、速度金属、硬核"
+
+# ============================================================================
+# 调式音阶（Key/Scale）
+# ============================================================================
+keys_and_scales:
+
+  # ---------- 常用调式 ----------
+  - name: "大调"
+    name_en: "Major"
+    description: "明亮、开朗、积极的音乐色彩，适合欢快和励志类歌曲"
+    common_keys: ["C", "D", "E", "F", "G", "A", "Bb", "Eb", "Ab"]
+
+  - name: "小调"
+    name_en: "Minor"
+    description: "忧郁、深沉、内敛的音乐色彩，适合抒情和伤感类歌曲"
+    common_keys: ["Am", "Bm", "Cm", "Dm", "Em", "Fm", "Gm"]
+
+  - name: "五声音阶"
+    name_en: "Pentatonic"
+    description: "中国传统音乐的基础音阶（宫商角徵羽），适合中国风和民谣"
+
+  - name: "布鲁斯音阶"
+    name_en: "Blues Scale"
+    description: "蓝调特有的音阶，带有独特的 'blue note'，适合蓝调和爵士"
+
+  - name: "多利亚调式"
+    name_en: "Dorian Mode"
+    description: "兼具大调的明亮和小调的忧郁，常用于爵士和融合音乐"
+
+  - name: "混合利底亚"
+    name_en: "Mixolydian Mode"
+    description: "带有降七级的大调音阶，常用于蓝调摇滚和乡村音乐"
+
+  - name: "自然小调"
+    name_en: "Natural Minor"
+    description: "纯粹的小调色彩，无导音的自然进行"
+
+  - name: "和声小调"
+    name_en: "Harmonic Minor"
+    description: "升高七级音的小调，带有异域和古典的色彩"
+
+# ============================================================================
+# 歌词主题（Lyric Theme）
+# ============================================================================
+lyric_themes:
+
+  # ---------- 爱情 ----------
+  - category: "爱情"
+    category_en: "Love"
+    items:
+      - name: "初恋"
+        name_en: "First Love"
+      - name: "暗恋"
+        name_en: "Secret Love"
+      - name: "热恋"
+        name_en: "Passionate Love"
+      - name: "失恋"
+        name_en: "Heartbreak"
+      - name: "异地恋"
+        name_en: "Long Distance"
+      - name: "旧爱"
+        name_en: "Past Love"
+      - name: "陪伴"
+        name_en: "Companionship"
+      - name: "告白"
+        name_en: "Confession"
+
+  # ---------- 人生 ----------
+  - category: "人生"
+    category_en: "Life"
+    items:
+      - name: "成长"
+        name_en: "Growing Up"
+      - name: "梦想"
+        name_en: "Dreams"
+      - name: "奋斗"
+        name_en: "Struggle"
+      - name: "迷茫"
+        name_en: "Lost"
+      - name: "自由"
+        name_en: "Freedom"
+      - name: "漂泊"
+        name_en: "Wandering"
+      - name: "归乡"
+        name_en: "Homecoming"
+
+  # ---------- 社会 ----------
+  - category: "社会"
+    category_en: "Society"
+    items:
+      - name: "批判"
+        name_en: "Critique"
+      - name: "讽刺"
+        name_en: "Satire"
+      - name: "呐喊"
+        name_en: "Outcry"
+      - name: "和平"
+        name_en: "Peace"
+      - name: "生活百态"
+        name_en: "Slice of Life"
+
+  # ---------- 自然 ----------
+  - category: "自然"
+    category_en: "Nature"
+    items:
+      - name: "季节"
+        name_en: "Seasons"
+      - name: "风景"
+        name_en: "Scenery"
+      - name: "旅行"
+        name_en: "Travel"
+      - name: "星空"
+        name_en: "Starry Sky"
+      - name: "海洋"
+        name_en: "Ocean"
+      - name: "山川"
+        name_en: "Mountains"
+      - name: "雨雪"
+        name_en: "Rain & Snow"
+
+  # ---------- 故事 ----------
+  - category: "故事"
+    category_en: "Story"
+    items:
+      - name: "叙事"
+        name_en: "Narrative"
+      - name: "人物"
+        name_en: "Character"
+      - name: "历史"
+        name_en: "Historical"
+      - name: "虚构"
+        name_en: "Fiction"
+      - name: "童话"
+        name_en: "Fairy Tale"
+      - name: "科幻"
+        name_en: "Sci-Fi"
+
+  # ---------- 哲思 ----------
+  - category: "哲思"
+    category_en: "Philosophy"
+    items:
+      - name: "存在"
+        name_en: "Existence"
+      - name: "时间"
+        name_en: "Time"
+      - name: "宿命"
+        name_en: "Fate"
+      - name: "轮回"
+        name_en: "Reincarnation"
+      - name: "孤独"
+        name_en: "Solitude"
+      - name: "信仰"
+        name_en: "Faith"
